@@ -1,0 +1,29 @@
+*CMOS_Tran
+*Wp/Wn = 60um/30um, L = 0.4um
+
+.include CMOS.txt
+
+*Power Supply
+VDD 1 0 3.3
+
+Vsq 2 0 PULSE(0 3.3 0 20p 20p 4n 8n)
+
+
+*PMOS: drain gate source body model W L AS PS AD PD
+M1 3 2 1 1 cmosp W=60u L=0.4u AS=48p PS=121.6u AD=48p PD=121.6u
+
+*NMOS: drain gate source body model W L AS PS AD PD
+M2 3 2 0 0 cmosn W=30u L=0.4u AS=24p PS=61.6u AD=24p PD=61.6u
+
+*DC Analysis - sweep input from 0 to VDD
+.dc VIN 0 3.3 0.01
+.tran 0.1n 40n
+
+.control
+run
+
+*Plotting VTC
+plot v(3) 
+
+.endc
+.end

@@ -1,0 +1,22 @@
+*PMOS
+
+.include CMOS.txt
+
+vsg 1 2 dc 0
+vsd 1 0 dc 0
+
+m1 0 2 1 1 cmosp
+
+.dc vsd 0 5 0.01 vsg 2.5 4 0.5
+
+.control
+run
+
+let Isd = -I(VSD)
+let Vsd = v(1)
+plot Isd vs Vsd
+
+.endc
+.end
+
+

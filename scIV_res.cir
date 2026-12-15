@@ -1,0 +1,28 @@
+*IV_solar_cell with respect to rs and rsh.
+
+.include solar_cell.txt
+
+*power source
+vs 1 0 dc 0
+
+*adding solar cell
+x1 1 2 solar_cell 
+
+*adding resistor
+r1 2 0 100
+
+*input voltage varying from -2V to 2V
+.dc vs -2 2 0.01
+
+.control
+run
+
+let I = v(2)/100
+let V = v(1)-v(2)
+
+plot I vs V
+
+.endc
+.end
+
+

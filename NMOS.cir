@@ -1,0 +1,25 @@
+*NMOS
+
+.include CMOS.txt
+
+vgs 1 0 dc 0
+vds 2 0 dc 0
+
+m1 2 1 0 0 cmosn
+
+.dc vds 0 5 1 vgs 0 5 0.05 
+
+.control
+run
+
+plot -I(vds) vs v(2)
+
+*plot -I(vds) vs v(1)
+
+.endc
+.end
+
+
+
+
+

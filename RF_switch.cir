@@ -1,0 +1,51 @@
+*RF_switch - PIN Diode Characterization as RF Switch
+
+* Include model files for diodes
+.include PN_1N4007.txt
+.include rn142.txt
+
+* RF signal source: 6Vp-p, 10 MHz sine wave
+Vs 1 0 SIN(-3 3 10Meg 0 0 0)
+
+* Input coupling and biasing network
+C1 1 2 100n
+R1 2 0 500
+
+* Diode under test (choose one)
+D1 3 2 DRN142S
+*D2 3 2 DI_1N4007
+
+* Biasing and output network
+R2 3 5 500
+Vbias 5 0 -5
+*Vbias 5 0 0
+*Vbias 5 0 1
+*Vbias 5 0 3
+*Vbias 5 0 5
+
+C2 3 4 100n
+R3 4 0 50
+
+* Transient analysis: 1 ns step, 1microsec duration
+.tran 1n 1u
+
+.control
+save all
+run
+
+* Calculate currents and voltages
+let IR3 = v(4)/50
+let IR2 = (v(3) - v(5))/500
+let ID = - ( IR2 + IR3)
+let VD = V(3) - V(2)
+
+* Plot diode current vs voltage (I-V curve)
+*plot ID vs VD
+plot ID
+
+* Optionally, plot output voltage or current
+plot v(4) v(1)
+*plot IR3
+
+.endc
+.end

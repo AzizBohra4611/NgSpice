@@ -1,0 +1,21 @@
+*Pmos Id vs Vgs
+
+.include CMOS.txt
+
+VSG 1 2 0
+VSD 1 0 200m
+M1  0 2 1 1 cmosp
+
+.dc VSG 0 5 0.01
+
+.control
+run
+
+*plotting the current vs diode voltage graph 
+
+let Isd = -I(VSD)
+let Vsg = v(1) - v(2)
+plot Isd vs Vsg
+ 
+.endc
+.end

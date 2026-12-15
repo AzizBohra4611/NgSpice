@@ -1,0 +1,39 @@
+*reverse_recovery
+
+.include PN_1N4007.txt
+.include schottky_BAT85.txt
+.include schottky_BAT960.txt
+
+*power source
+Vin 1 0 PULSE( 0 2 1n 1n 1n 0.5m 1m 6)
+
+d1 1 2 1N4007
+r1 2 0 1k
+
+x1 1 3 BAT85
+r2 3 0 1k
+
+x2 1 4 BAT960
+r3 4 0 1k
+
+.tran 0.1n 3m 
+
+.control
+run 
+ 
+let dI=v(2)/1000
+let dV=v(2)-v(1)
+
+plot dV
+
+plot dI
+
+let v(3)/1000
+plot v(1)-v(3)
+
+let v(4)/1000
+plot v(1)-v(4)
+
+.endc
+.end 
+ 

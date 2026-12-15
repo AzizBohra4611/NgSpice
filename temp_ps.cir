@@ -1,0 +1,25 @@
+*Solar cell as power source at different temperatures
+
+.include solar_cell.txt
+
+vin 1 2 dc 0 
+
+R1 1 0 1
+x1 2 0 solar_cell
+
+*.dc R1 1 500 0.1 temp 35 75 10
+
+.control
+run
+
+let VD=v(2)
+let ID=I(vin)
+let PD=VD*ID
+
+
+plot ID vs VD
+plot PD vs VD
+plot v(2)
+
+.endc
+.end
